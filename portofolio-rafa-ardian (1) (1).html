@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafa Ardian — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1c2f29;
+    --bg-soft: #25392f;
+    --paper: #f4efe2;
+    --paper-soft: #ece4d2;
+    --ink: #20231f;
+    --muted: #837c6c;
+    --brass: #c9a13b;
+    --brass-soft: #e2c878;
+    --stamp: #a4382c;
+    --line: rgba(244,239,226,0.14);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 18% 8%, rgba(196,161,59,0.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(164,56,44,0.08), transparent 40%);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  /* ---------- Eyebrow / top label ---------- */
+  .top-label{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    text-align:center;
+    margin-bottom: 28px;
+    opacity:0;
+    animation: fade-in 0.7s ease forwards;
+  }
+
+  /* ---------- Hero badge ---------- */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .badge{
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 38px 32px 32px;
+    text-align:center;
+    box-shadow: 0 30px 60px -25px rgba(0,0,0,0.55);
+    transform: translateY(28px) rotate(-1.2deg) scale(0.97);
+    opacity: 0;
+    animation: badge-drop 0.8s 0.15s cubic-bezier(.22,1,.36,1) forwards;
+  }
+
+  .badge::before{ /* punch hole */
+    content:'';
+    position:absolute;
+    top: -11px;
+    left:50%;
+    transform: translateX(-50%);
+    width: 22px; height: 22px;
+    background: var(--bg);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .badge-photo{
+    width: 118px; height: 156px;
+    margin: 6px auto 18px;
+    border: 3px solid var(--ink);
+    border-radius: 4px;
+    overflow:hidden;
+    background: var(--paper-soft);
+  }
+  .badge-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+
+  .badge-name{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 0.01em;
+  }
+
+  .badge-role{
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .badge-meta{
+    margin-top: 14px;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-top: 1px dashed rgba(32,35,31,0.25);
+    padding-top: 14px;
+  }
+
+  /* stamp seal */
+  .stamp{
+    position:absolute;
+    top: 26px; right: -14px;
+    width: 92px; height: 92px;
+    border: 2px solid var(--stamp);
+    border-radius: 50%;
+    color: var(--stamp);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    line-height:1.4;
+    transform: rotate(14deg) scale(1.6);
+    opacity: 0;
+    mix-blend-mode: multiply;
+    animation: stamp-press 0.5s 0.85s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  .stamp::after{
+    content:'';
+    position:absolute;
+    inset: -6px;
+    border: 1px dotted var(--stamp);
+    border-radius: 50%;
+    opacity:0.6;
+  }
+
+  .tagline{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--brass-soft);
+    text-align:center;
+    margin: 26px 0 0;
+    opacity:0;
+    animation: fade-in 0.7s 0.6s ease forwards;
+  }
+
+  /* ---------- perforation divider ---------- */
+  .perforation{
+    width:100%;
+    max-width: 420px;
+    height: 1px;
+    margin: 34px auto 0;
+    background-image: repeating-linear-gradient(to right, var(--line) 0 8px, transparent 8px 16px);
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    margin-top: 64px;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .section-num{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--brass);
+    letter-spacing: 0.1em;
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 0.01em;
+  }
+  .section-rule{
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- About ---------- */
+  .about p{
+    font-size: 16px;
+    color: rgba(244,239,226,0.88);
+    max-width: 680px;
+  }
+
+  /* ---------- Education ticket ---------- */
+  .ticket{
+    display:flex;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 14px;
+    overflow:hidden;
+    box-shadow: 0 20px 40px -28px rgba(0,0,0,0.6);
+  }
+  .ticket-year{
+    flex: 0 0 128px;
+    background: var(--bg-soft);
+    color: var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-align:center;
+    border-right: 1px dashed rgba(244,239,226,0.25);
+    padding: 20px 10px;
+    gap: 10px;
+  }
+  .ticket-year span{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size: 22px;
+    font-weight:600;
+    color: var(--brass-soft);
+    white-space: nowrap;
+  }
+  .ticket-body{
+    padding: 26px 28px;
+  }
+  .ticket-body h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+  .ticket-body .jurusan{
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .ticket-body ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+  }
+  .ticket-body li{
+    font-size: 14.5px;
+    padding-left: 18px;
+    position:relative;
+  }
+  .ticket-body li::before{
+    content:'';
+    position:absolute;
+    left:0; top: 9px;
+    width: 7px; height: 7px;
+    background: var(--brass);
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Organisasi / agenda ---------- */
+  .org-card{
+    background: rgba(244,239,226,0.04);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+  }
+  .org-head h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 20px;
+    color: var(--paper);
+  }
+  .org-head p{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    margin-top: 4px;
+  }
+  .agenda{
+    list-style:none;
+    margin-top: 20px;
+    display:flex;
+    flex-direction:column;
+  }
+  .agenda li{
+    display:flex;
+    gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    color: rgba(244,239,226,0.88);
+  }
+  .agenda li:first-child{ border-top: none; }
+  .agenda-no{
+    flex: 0 0 auto;
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--brass);
+    padding-top: 2px;
+  }
+  .agenda-text strong{
+    display:block;
+    color: var(--paper);
+    font-weight:600;
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+
+  /* ---------- Skills grid ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .skill-card{
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 20px 20px 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    border: 1px solid transparent;
+  }
+  .skill-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -22px rgba(0,0,0,0.55);
+    border-color: var(--brass);
+  }
+  .skill-icon{
+    width: 30px; height: 30px;
+    color: var(--stamp);
+    margin-bottom: 12px;
+  }
+  .skill-card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .skill-card p{
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* ---------- Contact / footer ---------- */
+  .contact{
+    margin-top: 70px;
+    border-top: 1px dashed var(--line);
+    padding-top: 36px;
+    text-align:center;
+  }
+  .contact h2{ margin-bottom: 6px; }
+  .contact .sub{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    margin-bottom: 28px;
+  }
+  .contact-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap: 14px;
+  }
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: rgba(244,239,226,0.05);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    color: rgba(244,239,226,0.9);
+  }
+  .contact-item svg{
+    width:16px; height:16px;
+    color: var(--brass);
+    flex-shrink:0;
+  }
+  .signoff{
+    margin-top: 44px;
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes badge-drop{
+    to{ opacity:1; transform: translateY(0) rotate(0deg) scale(1); }
+  }
+  @keyframes stamp-press{
+    to{ opacity:1; transform: rotate(14deg) scale(1); }
+  }
+  @keyframes fade-in{
+    to{ opacity:1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .badge, .stamp, .tagline, .top-label, .reveal{
+      animation: none !important;
+      transition: none !important;
+      opacity:1 !important;
+      transform:none !important;
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 600px){
+    .wrap{ padding: 40px 18px 64px; }
+    .badge{ padding: 32px 22px 26px; }
+    .badge-name{ font-size: 24px; }
+    .stamp{ width: 76px; height: 76px; font-size: 10.5px; right: -8px; top: 18px; }
+    h2{ font-size: 21px; }
+    .ticket{ flex-direction: column; }
+    .ticket-year{ flex-direction: row; border-right:none; border-bottom: 1px dashed rgba(244,239,226,0.25); width:100%; padding: 14px; }
+    .skill-grid{ grid-template-columns: 1fr; }
+    .contact-grid{ flex-direction: column; align-items:center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-label">Portofolio &amp; Profil Diri</div>
+
+  <div class="hero">
+    <div class="badge">
+      <div class="badge-photo">
+        <img src="data:image/jpeg;base64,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" alt="Foto Rafa Ardian">
+      </div>
+      <div class="badge-name">Rafa Ardian</div>
+      <div class="badge-role">Lulusan SMA &middot; Jurusan IPS</div>
+      <div class="badge-meta">Serang &mdash; Banten &middot; 2025</div>
+      <div class="stamp">Siap<br>Kerja</div>
+    </div>
+    <p class="tagline">"Siap belajar, siap berkontribusi."</p>
+  </div>
+
+  <div class="perforation"></div>
+
+  <!-- TENTANG SAYA -->
+  <section class="about reveal">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Tentang Saya</h2>
+      <span class="section-rule"></span>
+    </div>
+    <p>
+      Saya lulusan SMA Negeri 1 Ciruas, jurusan Ilmu Pengetahuan Sosial (IPS), dengan
+      semangat belajar yang tinggi dan minat besar di bidang sosial, ekonomi, dan
+      komunikasi. Saya terbiasa bekerja dalam tim, aktif berorganisasi, serta memiliki
+      kemampuan komunikasi yang baik. Saya juga senang mengikuti kegiatan ekstrakurikuler
+      yang mendukung pengembangan soft skill dan pengetahuan. Dengan rasa tanggung jawab
+      dan semangat yang tinggi, saya siap untuk terus belajar dan berkembang.
+    </p>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section class="education reveal">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Pendidikan</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="ticket">
+      <div class="ticket-year">
+        Tahun Ajaran
+        <span>2023&ndash;2025</span>
+      </div>
+      <div class="ticket-body">
+        <h3>SMA Negeri 1 Ciruas</h3>
+        <p class="jurusan">Jurusan Ilmu Pengetahuan Sosial (IPS)</p>
+        <ul>
+          <li>Aktif mengikuti ekstrakurikuler Badminton dan Futsal</li>
+          <li>Berperan aktif menjadi panitia di berbagai acara angkatan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANISASI -->
+  <section class="org reveal">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Organisasi</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="org-card">
+      <div class="org-head">
+        <h3>Pemuda Karang Taruna</h3>
+        <p>Panitia Acara</p>
+      </div>
+      <ol class="agenda">
+        <li>
+          <span class="agenda-no">01</span>
+          <span class="agenda-text">
+            <strong>Maulid Nabi Muhammad SAW</strong>
+            Terlibat dari penyusunan rangkaian acara hingga pelaksanaan di lapangan.
+          </span>
+        </li>
+        <li>
+          <span class="agenda-no">02</span>
+          <span class="agenda-text">
+            <strong>Peringatan Hari Kemerdekaan RI</strong>
+            Mengorganisasi mulai dari peserta hingga susunan acara, dengan pencapaian
+            sesuai target yang ditetapkan.
+          </span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KEMAMPUAN & KOMPETENSI -->
+  <section class="skills reveal">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Kemampuan &amp; Kompetensi</h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>
+          <circle cx="9" cy="10" r="0.6" fill="currentColor"/>
+          <circle cx="12" cy="10" r="0.6" fill="currentColor"/>
+          <circle cx="15" cy="10" r="0.6" fill="currentColor"/>
+        </svg>
+        <h3>Komunikasi Efektif</h3>
+        <p>Mampu menyampaikan ide dengan jelas, baik secara lisan maupun tulisan.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="12" r="5.2"/>
+          <circle cx="15" cy="12" r="5.2"/>
+        </svg>
+        <h3>Kerja Sama Tim</h3>
+        <p>Terbiasa bekerja dalam kelompok dan aktif dalam kegiatan organisasi maupun proyek sekolah.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="11" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="17" x2="12" y2="22"/>
+          <line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+        <h3>Public Speaking</h3>
+        <p>Percaya diri berbicara di depan umum, termasuk saat presentasi kelas.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <line x1="12" y1="12" x2="12" y2="7"/>
+          <line x1="12" y1="12" x2="15.5" y2="14"/>
+        </svg>
+        <h3>Manajemen Waktu</h3>
+        <p>Mampu mengatur waktu antara kegiatan belajar, organisasi, dan kegiatan lainnya.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="12" rx="1.5"/>
+          <line x1="8" y1="20" x2="16" y2="20"/>
+          <line x1="12" y1="16" x2="12" y2="20"/>
+          <path d="M7 13l2.5-3 2 2L15 9"/>
+        </svg>
+        <h3>Komputer &amp; Desain Grafis</h3>
+        <p>Mahir menggunakan Microsoft Word, PowerPoint, Excel, dan Canva untuk berbagai keperluan tugas sekolah.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.5 18h5"/>
+          <path d="M10 21h4"/>
+          <path d="M12 3a6 6 0 0 0-3.2 11.1c.3.2.5.6.5 1V16h5.4v-.9c0-.4.2-.8.5-1A6 6 0 0 0 12 3z"/>
+        </svg>
+        <h3>Berpikir Kritis &amp; Analitis</h3>
+        <p>Mampu menganalisis isu sosial dan menyusun argumen berdasarkan fakta dan data.</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="2" x2="12" y2="20"/>
+          <line x1="5" y1="6" x2="19" y2="6"/>
+          <path d="M2 6l3 6a3 3 0 0 0 6 0L8 6"/>
+          <path d="M16 6l-3 6a3 3 0 0 0 6 0L16 6"/>
+          <line x1="9" y1="22" x2="15" y2="22"/>
+        </svg>
+        <h3>Negosiasi &amp; Mediasi</h3>
+        <p>Mampu menjadi penengah dan mencari solusi dalam konflik kelompok.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="contact reveal">
+    <h2>Mari Terhubung</h2>
+    <p class="sub">Kontak &amp; Lokasi</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.97.68 2.9a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.18-1.18a2 2 0 0 1 2.11-.45c.93.32 1.9.55 2.9.68A2 2 0 0 1 22 16.92z"/></svg>
+        +62 821-3095-2299
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M3 6.5l8.4 5.7a1 1 0 0 0 1.2 0L21 6.5"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+        rafa.ardian618@gmail.com
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Komp Ciujung Damai, Kragilan, Serang &ndash; Banten
+      </div>
+    </div>
+    <p class="signoff">Terima kasih sudah membaca sampai akhir.</p>
+  </section>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(i => obs.observe(i));
+</script>
+</body>
+</html>
